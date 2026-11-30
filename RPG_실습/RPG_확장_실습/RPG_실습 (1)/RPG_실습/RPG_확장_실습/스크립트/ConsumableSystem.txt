@@ -1,0 +1,23 @@
+﻿// 소비 아이템 효과를 표현한 실습용 의사코드
+UseConsumable(character, item, targets):
+    if character.Inventory[item] <= 0: return 실패
+    if item not in [소형 체력 물약, 중형 체력 물약, 대형 체력 물약, 마나 물약, 대형 마나 물약, 만능 물약, 해독제, 투척 폭탄, 화염병, 독병, 맹독병, 강화 물약, 고급 강화 물약, 연막탄]: return 실패
+    if item == 투척 폭탄 and 대상 목록에 살아있는 적이 없음: return 실패
+    if item in [독병, 맹독병, 화염병] and (targets is empty or targets[0] is not a living enemy): return 실패
+    if item == 소형 체력 물약: character.HP = Min(character.MaxHP, character.HP + 40)
+    if item == 중형 체력 물약: character.HP = Min(character.MaxHP, character.HP + 80)
+    if item == 대형 체력 물약: character.HP = Min(character.MaxHP, character.HP + 120)
+    if item == 마나 물약: character.Mana = Min(character.MaxMana, character.Mana + 20)
+    if item == 대형 마나 물약: character.Mana = Min(character.MaxMana, character.Mana + 40)
+    if item == 만능 물약: character.HP = Min(character.MaxHP, character.HP + 80); character.Mana = Min(character.MaxMana, character.Mana + 15)
+    if item == 해독제: RemovePoison(character)
+    if item == 투척 폭탄: ForEach living enemy in targets: DealDamage(enemy, 40)
+    if item == 화염병: DealDamage(targets[0], 60)
+    if item == 독병: ApplyPoison(targets[0], damage = 10, turns = 3)
+    if item == 맹독병: ApplyPoison(targets[0], damage = 20, turns = 3)
+    if item == 강화 물약: ApplyAttackBuff(character, amount = 15, turns = 3)
+    if item == 고급 강화 물약: ApplyAttackBuff(character, amount = 25, turns = 3)
+    if item == 연막탄: ApplyEvasion(character, turns = 1)
+    character.Inventory[item] -= 1
+    return 성공
+// 아이템 사용은 사용자의 행동을 한 번 소모한다.

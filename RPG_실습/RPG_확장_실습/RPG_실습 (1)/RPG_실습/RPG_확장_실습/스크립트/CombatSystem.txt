@@ -1,0 +1,19 @@
+﻿Damage = Attacker.ATK - Target.DEF
+Target.HP = Target.HP - Damage
+CriticalChance = 100%
+CriticalMultiplier = 5
+OnDeath: RestoreFullHP()
+FriendlyFire = true
+
+// amount는 방어력 등 공격 계산이 끝난 최종 피해량이다.
+// 일반 공격은 DealDamage(Target, Max(0, Attacker.ATK - Target.DEF))로 호출한다.
+DealDamage(target, amount):
+    if target == 없음 or target.HP <= 0: return 실패
+    target.HP = Max(0, target.HP - Max(0, amount))
+    if target.HP == 0: OnDeath(target)
+    return 성공
+
+// 연막탄은 적의 공격에만 적용한다. 독과 아이템 피해에는 적용하지 않는다.
+ResolveEnemyAttack(attacker, target, amount):
+    if target.EvasionTurns > 0: return 회피
+    return DealDamage(target, amount)

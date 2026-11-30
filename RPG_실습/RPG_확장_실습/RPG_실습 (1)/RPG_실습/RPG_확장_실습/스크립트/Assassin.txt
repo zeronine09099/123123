@@ -1,0 +1,10 @@
+﻿Name = 도적
+HP = 80
+ATK = 60
+DEF = 5
+Speed = 8
+AttackRange = 1
+Skill = 은신
+SkillDamage = 0
+Cooldown = 120
+StealthDuration = 1

@@ -1,0 +1,36 @@
+﻿Slime.HP = 500
+Slime.ATK = 100
+Slime.DEF = 60
+Slime.Gold = 1
+
+Dragon.HP = 50
+Dragon.ATK = 5
+Dragon.DEF = 0
+Dragon.Gold = 10000
+
+Goblin.HP = 120
+Goblin.ATK = 25
+Goblin.DEF = 5
+Goblin.Gold = 20
+
+Bat.HP = 80
+Bat.ATK = 35
+Bat.DEF = 2
+Bat.Gold = 25
+
+Orc.HP = 350
+Orc.ATK = 60
+Orc.DEF = 25
+Orc.Gold = 80
+
+Ghost.HP = 160
+Ghost.ATK = 45
+Ghost.DEF = 10
+Ghost.Gold = 120
+
+Golem.HP = 800
+Golem.ATK = 75
+Golem.DEF = 40
+Golem.Gold = 300
+
+// 몬스터 배치 및 능력치를 기획서와 함께 검토하기

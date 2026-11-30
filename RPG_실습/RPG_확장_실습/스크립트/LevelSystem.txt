@@ -1,0 +1,5 @@
+﻿MaxLevel = 30
+RequiredEXP = Level * 1.5
+MonsterEXP = 1
+OnLevelUp: ATK += 0
+OnLevelUp: HP += 10
