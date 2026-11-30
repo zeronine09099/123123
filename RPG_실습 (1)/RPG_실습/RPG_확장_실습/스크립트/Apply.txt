@@ -1,0 +1,38 @@
+// 소비 아이템의 상태 효과를 표현한 실습용 의사코드
+// 같은 효과를 다시 사용하면 중첩하지 않고 수치와 남은 턴을 새 값으로 갱신한다.
+ApplyPoison(target, damage, turns):
+    target.PoisonDamage = damage
+    target.PoisonTurns = turns
+
+RemovePoison(target):
+    target.PoisonDamage = 0
+    target.PoisonTurns = 0
+
+ApplyAttackBuff(character, amount, turns):
+    // 기존 효과를 제거한 뒤 새 효과를 적용하여 공격력이 중복 증가하지 않도록 한다.
+    character.ATK -= character.AttackBuffAmount
+    character.AttackBuffAmount = amount
+    character.ATK += amount
+    character.AttackBuffTurns = turns
+
+ApplyEvasion(character, turns):
+    character.EvasionTurns = turns
+
+// 효과가 없는 캐릭터의 각 Amount, Damage, Turns 값은 0으로 초기화한다.
+// 독은 대상의 턴 종료 시 피해를 주고 지속시간을 감소시킨다.
+OnConsumableTurnEnd(character):
+    if character.PoisonTurns > 0:
+        DealDamage(character, character.PoisonDamage)
+        character.PoisonTurns -= 1
+        if character.PoisonTurns == 0: character.PoisonDamage = 0
+
+    // 강화 물약을 사용한 턴은 제외하고, 다음 사용자 턴부터 감소한다.
+    if character.AttackBuffTurns > 0 and 이번 턴에 강화 물약을 사용하지 않음:
+        character.AttackBuffTurns -= 1
+        if character.AttackBuffTurns == 0:
+            character.ATK -= character.AttackBuffAmount
+            character.AttackBuffAmount = 0
+
+// 적의 턴 종료 시 호출한다. 사용 직후부터 다음 적 턴이 끝날 때까지 회피한다.
+OnEnemyTurnEnd(character):
+    if character.EvasionTurns > 0: character.EvasionTurns -= 1

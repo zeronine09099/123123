@@ -1,0 +1,11 @@
+﻿Name = 마법사
+HP = 50
+ATK = 10
+DEF = 0
+Speed = 1
+AttackRange = 3
+Skill = 화염구
+SkillDamage = 15
+Cooldown = 60
+Mana = 20
+ManaCost = 30

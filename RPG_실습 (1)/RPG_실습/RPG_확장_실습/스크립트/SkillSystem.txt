@@ -1,0 +1,20 @@
+﻿// 스킬 동작을 표현한 실습용 의사코드 (실행 가능한 프로그램이 아닙니다)
+// Cooldown은 스킬을 사용한 직후 설정하고 해당 캐릭터의 다음 턴 시작부터 감소한다.
+OnTurnStart(character):
+    character.SkillCooldown = Max(0, character.SkillCooldown - 1)
+    character.Mana += //수치 추가
+    character.StealthTurns -= 1
+
+
+UseSkill(character, target, enemies):
+    if character.SkillCooldown > 0 or character.Mana < character.Skill.ManaCost:
+        return 실패
+    character.Mana -= character.Skill.ManaCost
+    character.SkillCooldown = character.Skill.Cooldown
+    if character.Job == 전사: DealDamage(target, character.ATK * 1.2)
+    if character.Job == 궁수: Repeat 2 times: DealDamage(target, character.ATK * 0.7)
+    if character.Job == 마법사: ForEach enemy in enemies: DealDamage(enemy, character.ATK * 1.5)
+    if character.Job == 도적: character.StealthTurns = StealthDuration; character.NextAttackMultiplier = 1.5
+
+// DealDamage의 방어력 적용, 사망한 대상 처리, 은신 해제 시점 정하기
+// 각 직업의 기존 SkillDamage, Cooldown, ManaCost와 일치시키기

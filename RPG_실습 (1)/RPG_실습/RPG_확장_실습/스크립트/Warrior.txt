@@ -1,0 +1,9 @@
+﻿Name = 전사
+HP = 200
+ATK = 50
+DEF = 30
+Speed = 2
+AttackRange = 1
+Skill = 방패 강타
+SkillDamage = 10
+Cooldown = 30
